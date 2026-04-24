@@ -1,0 +1,23 @@
+<h2>👤 Student Profile</h2>
+
+<div class="card profile-card">
+  <div class="avatar">{{ student.name[0] }}</div>
+  <div class="info">
+    <h3>{{ student.name }}</h3>
+    <p><strong>Roll No:</strong> {{ student.rollNo }}</p>
+    <p><strong>Department:</strong> {{ student.department }}</p>
+    <p><strong>Semester:</strong> {{ student.semester }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+  </div>
+</div>
+
+<h3 style="margin-bottom:12px;">Enrolled Courses</h3>
+
+<div class="card" *ngFor="let course of enrolledCourses">
+  <!-- uppercase pipe: built-in Angular pipe -->
+  <h4>{{ course.name | uppercase }}</h4>
+  <p>Progress: {{ course.progress }}%</p>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" [style.width.%]="course.progress"></div>
+  </div>
+</div>

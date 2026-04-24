@@ -1,0 +1,27 @@
+<h2>📊 Student Dashboard</h2>
+
+<!-- Summary Stats -->
+<div class="stats-row">
+  <div class="stat-card">
+    <span class="stat-num">{{ enrolledCourses.length }}</span>
+    <span class="stat-label">Courses Enrolled</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-num">{{ averageProgress }}%</span>
+    <span class="stat-label">Average Progress</span>
+  </div>
+</div>
+
+<!-- Course Progress List -->
+<!-- uppercase is a built-in Angular pipe -->
+<div class="card" *ngFor="let course of enrolledCourses">
+  <h4>{{ course.name | uppercase }}</h4>
+  <p>Progress: {{ course.progress }}%</p>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" [style.width.%]="course.progress"></div>
+  </div>
+</div>
+
+<p *ngIf="enrolledCourses.length === 0">
+  No courses enrolled yet. Visit the <a routerLink="/courses">Courses</a> page to enroll.
+</p>

@@ -1,0 +1,15 @@
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+}
+
+.enrolled  { background: #d5f5e3; color: #1e8449; }
+.available { background: #d6eaf8; color: #1a5276; }
+
+button.enrolled-btn {
+  background: #95a5a6;
+  cursor: not-allowed;
+}

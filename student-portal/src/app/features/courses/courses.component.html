@@ -1,0 +1,34 @@
+<h2>📚 Available Courses</h2>
+
+<!-- Search box uses two-way data binding with [(ngModel)] -->
+<input
+  type="text"
+  [(ngModel)]="searchText"
+  placeholder="🔍 Search courses...">
+
+<!-- Custom FilterPipe filters the list based on searchText -->
+<div class="card" *ngFor="let course of courses | filter:searchText">
+  <h4>{{ course.name }}</h4>
+
+  <p *ngIf="course.enrolled" class="badge enrolled">✅ Enrolled</p>
+  <p *ngIf="!course.enrolled" class="badge available">📖 Available</p>
+
+  <!-- Show progress only for enrolled courses -->
+  <div *ngIf="course.enrolled">
+    <p>Progress: {{ course.progress }}%</p>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" [style.width.%]="course.progress"></div>
+    </div>
+  </div>
+
+  <button
+    (click)="enroll(course)"
+    [disabled]="course.enrolled"
+    [class.enrolled-btn]="course.enrolled">
+    {{ course.enrolled ? 'Already Enrolled' : 'Enroll Now' }}
+  </button>
+</div>
+
+<p *ngIf="(courses | filter:searchText).length === 0">
+  No courses found for "{{ searchText }}".
+</p>
